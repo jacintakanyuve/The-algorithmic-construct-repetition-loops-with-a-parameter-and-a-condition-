@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Информатика, 8 класс — Алгоритмическая конструкция «повторение» (циклы с параметром и условием) (08.12.2026)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --secondary: #1d4ed8;
+      --secondary-light: #dbeafe;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --purple: #6d28d9;
+      --purple-light: #ede9fe;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.56;
+      font-size: 16px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 50%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lesson-header h1 {
+      font-size: clamp(20px, 3.9vw, 27px);
+      line-height: 1.28;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lesson-subtitle {
+      font-size: 14px;
+      color: #ccfbf1;
+    }
+
+    /* Progress bar */
+    .progress-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #0f766e, #2563eb);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      min-height: 52px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn small {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active small {
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.done {
+      border-color: #5eead4;
+    }
+
+    /* Stage panels */
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      color: var(--text);
+      margin: 14px 0 8px;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 14px;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+
+    pre.code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 10px 0;
+    }
+
+    .kw { color: #5eead4; font-weight: 700; }
+    .num { color: #fcd34d; }
+    .str { color: #86efac; }
+    .cm { color: #94a3b8; font-style: italic; }
+
+    .callout {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    .callout-info {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    /* Mind Map */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .mm-node {
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .mm-node:hover, .mm-node.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .mm-detail-box {
+      background: #f8fafc;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .mm-detail-box h4 {
+      color: var(--primary-dark);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    td.center, th.center {
+      text-align: center;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    tr.final-row td {
+      background: #dcfce7;
+      font-weight: 700;
+      color: #14532d;
+    }
+
+    /* SVG & Interactive Simulator */
+    .svg-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .step-chip {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .step-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .sim-box {
+      background: #f8fafc;
+      border: 1.5px solid #5eead4;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 14px;
+      align-items: start;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 740px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .preset-btn {
+      min-height: 44px;
+      min-width: 48px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Practice Tasks */
+    .sort-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-item-text {
+      font-weight: 600;
+      font-size: 15px;
+      flex: 1 1 260px;
+    }
+
+    .sort-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .choice-pill {
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .choice-pill.picked {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .code-task-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+
+    .code-task-card {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .calc-field select, .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Quiz */
+    .quiz-question {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface-alt);
+    }
+
+    .quiz-question h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .option-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .q-explain {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .q-explain.correct {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .q-explain.wrong {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    /* Result Certificate */
+    .result-card {
+      display: none;
+      border: 3px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .grade-5 { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+    .grade-4 { background: #dbeafe; color: #1d4ed8; border: 2px solid #3b82f6; }
+    .grade-3 { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; }
+    .grade-2 { background: #fee2e2; color: #b91c1c; border: 2px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="lesson-header">
+      <div class="meta-badges">
+        <span class="badge">Предмет: Информатика</span>
+        <span class="badge">8 класс</span>
+        <span class="badge">Дата создания: 08.12.2026</span>
+        <span class="badge">Время: 45 минут</span>
+      </div>
+      <h1>Алгоритмическая конструкция «повторение» (циклы с параметром и условием)</h1>
+      <p class="lesson-subtitle">Интерактивный модуль: изучите циклы for и while, разберите блок-схемы и трассировочные таблицы в живом симуляторе, выполните практикум и получите оценку.</p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-wrapper">
+      <div class="progress-top">
+        <span id="stageLabel">Этап 1 из 4: Виды циклов и ментальная карта</span>
+        <span id="progressPercent">25%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Stage Navigation -->
+    <nav class="nav-tabs" aria-label="Этапы урока">
+      <button class="tab-btn active" data-stage="1" onclick="goToStage(1)">
+        <span>1. Теория и карта</span>
+        <small>Виды циклов (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="2" onclick="goToStage(2)">
+        <span>2. Схемы и трассировка</span>
+        <small>Живой симулятор (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="3" onclick="goToStage(3)">
+        <span>3. Практикум</span>
+        <small>3 тренажёра (15 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="4" onclick="goToStage(4)">
+        <span>4. Самоконтроль</span>
+        <small>Итоговый тест (10 мин)</small>
+      </button>
+    </nav>
+
+    <!-- STAGE 1 -->
+    <section class="stage-panel active" id="stage-1">
+      <div class="card">
+        <h2>1. Что такое алгоритмическая конструкция «повторение» (цикл)?</h2>
+        <p><strong>Повторение (цикл)</strong> — это алгоритмическая конструкция, представляющая собой последовательность действий, выполняемых <strong>многократно</strong>.</p>
+        <p>Последовательность команд, которая повторяется в цикле, называется <strong>телом цикла</strong>, а однократное выполнение тела цикла — <strong>итерацией (шагом цикла)</strong>. В программировании выделяют три основных вида циклов: <strong>с параметром</strong> (счётчиком), <strong>с предусловием</strong> и <strong>с постусловием</strong>.</p>
+
+        <!-- SVG Mind Map -->
+        <div class="svg-stage">
+          <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="Ментальная карта алгоритмической конструкции повторение">
+            <rect x="200" y="10" width="360" height="48" rx="12" fill="#0f766e"/>
+            <text x="380" y="32" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">КОНСТРУКЦИЯ «ПОВТОРЕНИЕ» (ЦИКЛ)</text>
+            <text x="380" y="49" text-anchor="middle" fill="#ccfbf1" font-size="12">многократное выполнение тела цикла</text>
+
+            <line x1="270" y1="58" x2="105" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="345" y1="58" x2="290" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="415" y1="58" x2="475" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="490" y1="58" x2="655" y2="96" stroke="#64748b" stroke-width="2.2"/>
+
+            <rect x="20" y="96" width="170" height="44" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="105" y="123" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">С параметром (for)</text>
+
+            <rect x="205" y="96" width="170" height="44" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+            <text x="290" y="123" text-anchor="middle" fill="#115e59" font-size="14" font-weight="bold">С предусловием</text>
+
+            <rect x="390" y="96" width="170" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="475" y="123" text-anchor="middle" fill="#92400e" font-size="14" font-weight="bold">С постусловием</text>
+
+            <rect x="575" y="96" width="165" height="44" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+            <text x="657" y="123" text-anchor="middle" fill="#991b1b" font-size="14" font-weight="bold">Зацикливание</text>
+
+            <text x="105" y="164" text-anchor="middle" fill="#334155" font-size="12">• Известно число</text>
+            <text x="105" y="182" text-anchor="middle" fill="#334155" font-size="12">повторений заранее</text>
+            <text x="105" y="200" text-anchor="middle" fill="#334155" font-size="12">• range(a, b, step)</text>
+
+            <text x="290" y="164" text-anchor="middle" fill="#334155" font-size="12">• Цикл «ПОКА» (while)</text>
+            <text x="290" y="182" text-anchor="middle" fill="#334155" font-size="12">• Проверка ДО тела</text>
+            <text x="290" y="200" text-anchor="middle" fill="#334155" font-size="12">• Мин. итераций: 0</text>
+
+            <text x="475" y="164" text-anchor="middle" fill="#334155" font-size="12">• Цикл «ДО» (кц_при)</text>
+            <text x="475" y="182" text-anchor="middle" fill="#334155" font-size="12">• Проверка ПОСЛЕ тела</text>
+            <text x="475" y="200" text-anchor="middle" fill="#334155" font-size="12">• Мин. итераций: 1</text>
+
+            <text x="657" y="164" text-anchor="middle" fill="#334155" font-size="12">• Бесконечный цикл</text>
+            <text x="657" y="182" text-anchor="middle" fill="#334155" font-size="12">• Условие всегда True</text>
+            <text x="657" y="200" text-anchor="middle" fill="#334155" font-size="12">• Меняй переменную!</text>
+          </svg>
+        </div>
+
+        <div class="callout-info">
+          <strong>Интерактивная ментальная карта:</strong> нажимайте на узлы ниже, чтобы подробно изучить особенности каждого вида циклов и правила работы функции <code>range()</code>.
+        </div>
+
+        <div class="mindmap-grid" id="mindmapNodes">
+          <button class="mm-node selected" onclick="selectMindNode(0, this)">
+            <span>1. Цикл с параметром (for)</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(1, this)">
+            <span>2. Функция range() в Python</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(2, this)">
+            <span>3. Цикл с предусловием (while)</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(3, this)">
+            <span>4. Цикл с постусловием («ДО»)</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(4, this)">
+            <span>5. Зацикливание (ошибка)</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(5, this)">
+            <span>6. Как выбрать: for или while?</span>
+            <span>&#9662;</span>
+          </button>
+        </div>
+
+        <div class="mm-detail-box" id="mmDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Сравнительная таблица трёх видов циклов</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Вид цикла</th>
+                <th>Алгоритмический язык (КуМир)</th>
+                <th>Язык Python</th>
+                <th>Мин. число выполнений тела</th>
+                <th>Когда применяется</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>С параметром (со счётчиком)</strong></td>
+                <td><code>нц для i от a до b ... кц</code></td>
+                <td><code>for i in range(a, b + 1):</code></td>
+                <td class="center">0 (если <code>a &gt; b</code>)</td>
+                <td>Когда количество повторений известно заранее (таблица умножения, сумма 10 чисел)</td>
+              </tr>
+              <tr>
+                <td><strong>С предусловием («ПОКА»)</strong></td>
+                <td><code>нц пока &lt;условие&gt; ... кц</code></td>
+                <td><code>while &lt;условие&gt;:</code></td>
+                <td class="center"><strong>0 раз</strong></td>
+                <td>Число шагов заранее неизвестно; перебор цифр числа, ввод данных до «0»</td>
+              </tr>
+              <tr>
+                <td><strong>С постусловием («ДО»)</strong></td>
+                <td><code>нц ... кц_при &lt;условие&gt;</code></td>
+                <td>Имитируется через <code>while True: ... if ...: break</code></td>
+                <td class="center"><strong>1 раз</strong></td>
+                <td>Тело обязано выполниться хотя бы раз (например, запрос пароля и его проверка)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStage(2)">Перейти к этапу 2: Блок-схемы и симулятор трассировки &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage-panel" id="stage-2">
+      <div class="card">
+        <h2>1. Блок-схемы (ГОСТ) циклических конструкций</h2>
+        <p>Переключайте кнопки ниже, чтобы сравнить графическое изображение цикла с параметром (шестиугольник-модификация), цикла с предусловием (ромб сверху) и цикла с постусловием (ромб снизу):</p>
+
+        <div class="step-controls" id="flowButtons">
+          <button class="step-chip active" onclick="setFlowView('for', this)">1. Цикл с параметром (for)</button>
+          <button class="step-chip" onclick="setFlowView('while', this)">2. Цикл с предусловием (while)</button>
+          <button class="step-chip" onclick="setFlowView('post', this)">3. Цикл с постусловием (ДО)</button>
+        </div>
+
+        <div class="svg-stage" id="flowSvgContainer"></div>
+        <div id="flowCodeBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Интерактивный трассировщик циклов (таблица итераций)</h2>
+        <p>Выберите классический циклический алгоритм и измените входное число — симулятор построит полную <strong>трассировочную таблицу</strong> по каждой итерации и покажет итоговый результат:</p>
+
+        <div class="sim-box">
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="simAlgo">Выберите циклический алгоритм:</label>
+              <select id="simAlgo" onchange="onAlgoChange()">
+                <option value="sum">1. Цикл for: сумма чисел от 1 до N</option>
+                <option value="digits">2. Цикл while: сумма цифр натурального числа N</option>
+                <option value="pow2">3. Цикл while: удвоение 1, пока x &lt; N</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="simVal" id="simValLabel">Введите N (от 1 до 10):</label>
+              <input type="number" id="simVal" class="text-input" value="5" oninput="runLoopSim()">
+              <div class="preset-row" id="simPresets"></div>
+            </div>
+          </div>
+
+          <div class="sim-grid">
+            <div>
+              <h3 style="margin-top: 0;">Код на Python:</h3>
+              <pre class="code-block" id="simCodeView"></pre>
+              <div class="callout-info" id="simSummary" style="margin-bottom: 0;"></div>
+            </div>
+            <div>
+              <h3 style="margin-top: 0;">Трассировочная таблица (шаги):</h3>
+              <div class="table-wrap" id="simTableWrap" style="margin-top: 0;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(1)">&larr; Назад к теории</button>
+        <button class="btn btn-primary" onclick="goToStage(3)">Перейти к этапу 3: Практикум (3 тренажёра) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage-panel" id="stage-3">
+      <!-- Practice 1 -->
+      <div class="card">
+        <h2>Тренажёр 1. Выбор вида цикла (с параметром for или с условием while?)</h2>
+        <p>Определите для каждой из 6 алгоритмических задач наиболее подходящую циклическую конструкцию:</p>
+        <div id="sortContainer"></div>
+        <button class="btn btn-primary" onclick="checkSortTask()">Проверить выбор циклов</button>
+        <div class="feedback-box" id="sortFeedback"></div>
+      </div>
+
+      <!-- Practice 2 -->
+      <div class="card">
+        <h2>Тренажёр 2. Ручная трассировка программ с циклами for и while</h2>
+        <p>Составьте на черновике трассировочную таблицу и определите, какое число выведет каждый из трёх фрагментов кода на языке Python:</p>
+
+        <div class="code-task-grid">
+          <div class="code-task-card">
+            <h3>Фрагмент 1 (цикл for с шагом)</h3>
+            <pre class="code-block">s = <span class="num">0</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="num">2</span>, <span class="num">11</span>, <span class="num">2</span>):
+    s = s + i
+<span class="kw">print</span>(s)</pre>
+            <div class="calc-field">
+              <label for="tr1">Ответ программы 1:</label>
+              <input type="text" id="tr1" class="text-input" placeholder="Введите число">
+            </div>
+          </div>
+
+          <div class="code-task-card">
+            <h3>Фрагмент 2 (цикл while — произведение)</h3>
+            <pre class="code-block">n = <span class="num">1</span>
+s = <span class="num">1</span>
+<span class="kw">while</span> n &lt;= <span class="num">4</span>:
+    s = s * n
+    n = n + <span class="num">1</span>
+<span class="kw">print</span>(s)</pre>
+            <div class="calc-field">
+              <label for="tr2">Ответ программы 2:</label>
+              <input type="text" id="tr2" class="text-input" placeholder="Введите число">
+            </div>
+          </div>
+
+          <div class="code-task-card">
+            <h3>Фрагмент 3 (обработка цифр числа)</h3>
+            <pre class="code-block">x = <span class="num">354</span>
+s = <span class="num">0</span>
+<span class="kw">while</span> x &gt; <span class="num">0</span>:
+    s = s + x % <span class="num">10</span>
+    x = x // <span class="num">10</span>
+<span class="kw">print</span>(s)</pre>
+            <div class="calc-field">
+              <label for="tr3">Ответ программы 3:</label>
+              <input type="text" id="tr3" class="text-input" placeholder="Введите число">
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="checkTraceTask()">Проверить трассировку</button>
+        <div class="feedback-box" id="traceFeedback"></div>
+      </div>
+
+      <!-- Practice 3: Detailed while analysis -->
+      <div class="card">
+        <h2>Тренажёр 3. Анализ числа итераций и условия остановки цикла</h2>
+        <p>Дан фрагмент программы с циклом с предусловием:</p>
+
+        <pre class="code-block">s = <span class="num">0</span>
+k = <span class="num">1</span>
+<span class="kw">while</span> s &lt; <span class="num">25</span>:
+    s = s + <span class="num">6</span>
+    k = k + <span class="num">1</span>
+<span class="kw">print</span>(s, k)</pre>
+
+        <div class="callout">
+          <strong>Подсказка:</strong> внимательно проверьте, сработает ли условие <code>s &lt; 25</code> при <code>s = 24</code> (24 &lt; 25 — Истина, значит цикл выполнится ещё один раз!).
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="t3Iters">1. Сколько раз (итераций) выполнится тело цикла?</label>
+            <input type="text" id="t3Iters" class="text-input" placeholder="Введите число">
+          </div>
+          <div class="calc-field">
+            <label for="t3ValS">2. Какое итоговое значение s выведется на экран?</label>
+            <input type="text" id="t3ValS" class="text-input" placeholder="Введите число">
+          </div>
+          <div class="calc-field">
+            <label for="t3ValK">3. Какое итоговое значение k выведется на экран?</label>
+            <input type="text" id="t3ValK" class="text-input" placeholder="Введите число">
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="checkWhileTask()">Проверить анализ цикла</button>
+        <div class="feedback-box" id="whileFeedback"></div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(2)">&larr; Назад к симулятору</button>
+        <button class="btn btn-primary" onclick="goToStage(4)">Перейти к этапу 4: Итоговый тест &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section class="stage-panel" id="stage-4">
+      <div class="card">
+        <h2>Итоговый самоконтроль по теме урока</h2>
+        <p>Ответьте на 7 вопросов, чтобы проверить понимание циклов с параметром и условием и получить итоговую школьную отметку.</p>
+
+        <div class="calc-grid" style="margin-bottom: 16px;">
+          <div class="calc-field">
+            <label for="studentName">Фамилия и имя ученика (по желанию):</label>
+            <input type="text" id="studentName" class="text-input" placeholder="Например: Новиков Артём">
+          </div>
+          <div class="calc-field">
+            <label for="studentClass">Класс:</label>
+            <input type="text" id="studentClass" class="text-input" value="8 класс">
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+          <button class="btn btn-success" onclick="gradeQuiz()">Завершить тест и получить оценку</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">Очистить ответы</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-card" id="resultCard">
+          <h2>Результат прохождения урока</h2>
+          <p><strong>Предмет:</strong> Информатика &bull; <span id="resClass">8 класс</span></p>
+          <p><strong>Тема урока:</strong> Алгоритмическая конструкция «повторение» (циклы с параметром и условием)</p>
+          <p><strong>Дата создания урока:</strong> 08.12.2026</p>
+          <p id="resStudentRow" style="display: none;"><strong>Ученик:</strong> <span id="resStudentName"></span></p>
+          <hr style="border: none; border-top: 1px solid #cbd5e1; margin: 12px 0;">
+          <p><strong>Выполнение практикума:</strong> <span id="resPracticeStatus">0 из 3 тренажёров</span></p>
+          <p><strong>Результат итогового теста:</strong> <span id="resScoreText">0 из 7 (0%)</span></p>
+          <div id="resGradeBadge" class="grade-badge grade-5">Оценка: 5 (Отлично)</div>
+          <p style="font-size: 14px; color: #475569; margin-top: 8px;">Совет: сделайте скриншот этого окна и отправьте преподавателю для выставления оценки в журнал.</p>
+          <div style="margin-top: 14px;">
+            <button class="btn btn-primary" onclick="resetQuiz()">Пройти тест заново</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(3)">&larr; Назад к практикуму</button>
+        <span></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Stage Navigation
+    const stageTitles = {
+      1: "Этап 1 из 4: Виды циклов и ментальная карта",
+      2: "Этап 2 из 4: Блок-схемы и интерактивный трассировщик циклов",
+      3: "Этап 3 из 4: Интерактивный практикум (3 тренажёра)",
+      4: "Этап 4 из 4: Итоговый самоконтроль и оценка"
+    };
+
+    function goToStage(num) {
+      document.querySelectorAll('.stage-panel').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      document.getElementById('stage-' + num).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        var s = Number(btn.getAttribute('data-stage'));
+        btn.classList.toggle('active', s === num);
+        if (s < num) btn.classList.add('done');
+      });
+
+      document.getElementById('stageLabel').textContent = stageTitles[num];
+      document.getElementById('progressPercent').textContent = (num * 25) + '%';
+      document.getElementById('progressFill').style.width = (num * 25) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Stage 1: Mind Map Data
+    const mindNodesData = [
+      {
+        title: "1. Цикл с параметром (с заданным числом повторений, for)",
+        body: "<p>Используется, когда число итераций известно заранее или легко вычисляется перед началом цикла.</p><ul><li>Специальная переменная-счётчик (<strong>параметр цикла</strong>, обычно <code>i</code>) автоматически принимает последовательные значения от начального до конечного с заданным шагом.</li><li>Внутри тела цикла параметр <code>i</code> вручную менять не требуется — он обновляется сам.</li></ul>"
+      },
+      {
+        title: "2. Функция range() в языке Python",
+        body: "<p>Функция <code>range()</code> генерирует последовательность целых чисел для цикла <code>for</code>. <strong>Главное правило: правая граница НЕ включается!</strong></p><ul><li><code>range(5)</code> &rarr; <code>0, 1, 2, 3, 4</code> (ровно 5 чисел от 0);</li><li><code>range(1, 6)</code> &rarr; <code>1, 2, 3, 4, 5</code> (от 1 до 5 включительно);</li><li><code>range(2, 11, 2)</code> &rarr; <code>2, 4, 6, 8, 10</code> (третий аргумент — шаг изменения).</li></ul>"
+      },
+      {
+        title: "3. Цикл с предусловием («ПОКА», while)",
+        body: "<p>Сначала проверяется логическое <strong>условие продолжения</strong>. Если оно истинно (<code>True</code>), выполняется тело цикла, после чего условие проверяется снова.</p><ul><li>Если условие ложно (<code>False</code>) с самого начала, тело цикла не выполнится <strong>ни одного раза (0 итераций)</strong>.</li><li>В теле цикла <code>while</code> программист обязан сам изменять переменную, от которой зависит условие!</li></ul>"
+      },
+      {
+        title: "4. Цикл с постусловием («ДО», нц ... кц_при)",
+        body: "<p>В этом цикле сначала выполняется тело цикла, и лишь <strong>после него</strong> проверяется условие выхода (или продолжения).</p><ul><li>Благодаря такому порядку тело цикла с постусловием гарантированно выполнится <strong>как минимум 1 раз</strong>.</li><li>Пример из жизни: банкомат сначала один раз запрашивает ПИН-код, а затем проверяет, верен ли он.</li></ul>"
+      },
+      {
+        title: "5. Зацикливание (бесконечный цикл)",
+        body: "<p><strong>Зацикливание</strong> — грубая логическая ошибка, при которой условие цикла <code>while</code> остаётся истинным навсегда, и программа «зависает».</p><ul><li>Пример ошибки: <code>x = 1; while x &lt; 10: print(x)</code> (забыли написать <code>x = x + 1</code>).</li><li>Правило безопасности: в теле <code>while</code> всегда должна быть команда, приближающая условие к ложному значению.</li></ul>"
+      },
+      {
+        title: "6. Как правильно выбрать между for и while?",
+        body: "<ul><li>Выбирайте <strong>for</strong>, если нужно перебрать диапазон чисел от 1 до N, повторить действие ровно K раз или пройти по всем элементам списка/строки.</li><li>Выбирайте <strong>while</strong>, если момент остановки зависит от вычисляемого события (пока <code>x &gt; 0</code>, пока сумма меньше 100, пока пользователь не введёт слово «стоп»).</li></ul>"
+      }
+    ];
+
+    function selectMindNode(index, btnEl) {
+      document.querySelectorAll('#mindmapNodes .mm-node').forEach(function(b) {
+        b.classList.remove('selected');
+      });
+      if (btnEl) btnEl.classList.add('selected');
+      var item = mindNodesData[index];
+      document.getElementById('mmDetailBox').innerHTML = "<h4>" + item.title + "</h4>" + item.body;
+    }
+
+    // Stage 2: Flowchart Switcher
+    const flowViews = {
+      for: {
+        svg: '<svg viewBox="0 0 640 250" width="640" height="250" role="img" aria-label="Блок-схема цикла с параметром">' +
+          '<defs><marker id="af1" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#334155"/></marker></defs>' +
+          '<line x1="320" y1="8" x2="320" y2="34" stroke="#334155" stroke-width="2.2" marker-end="url(#af1)"/>' +
+          '<polygon points="215,36 425,36 450,62 425,88 215,88 190,62" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>' +
+          '<text x="320" y="67" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">i от 1 до N (шаг 1)</text>' +
+          '<line x1="320" y1="88" x2="320" y2="128" stroke="#15803d" stroke-width="2.2" marker-end="url(#af1)"/>' +
+          '<rect x="225" y="130" width="190" height="44" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>' +
+          '<text x="320" y="157" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">Тело цикла</text>' +
+          '<polyline points="320,174 320,202 145,202 145,62 188,62" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#af1)"/>' +
+          '<text x="122" y="136" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">Следующее i</text>' +
+          '<polyline points="450,62 520,62 520,226 320,226 320,244" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#af1)"/>' +
+          '<text x="540" y="140" text-anchor="middle" fill="#475569" font-size="12" font-weight="bold">Конец</text>' +
+        '</svg>',
+        code: '<div class="sim-grid">' +
+          '<div><h3 style="margin-top:0;">Алгоритмический язык:</h3><pre class="code-block"><span class="kw">нц</span> <span class="kw">для</span> i <span class="kw">от</span> <span class="num">1</span> <span class="kw">до</span> <span class="num">5</span>\n    тело_цикла\n<span class="kw">кц</span></pre></div>' +
+          '<div><h3 style="margin-top:0;">Язык Python:</h3><pre class="code-block"><span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="num">1</span>, <span class="num">6</span>):\n    тело_цикла</pre></div>' +
+        '</div>'
+      },
+      while: {
+        svg: '<svg viewBox="0 0 640 250" width="640" height="250" role="img" aria-label="Блок-схема цикла с предусловием">' +
+          '<defs><marker id="af2" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#334155"/></marker></defs>' +
+          '<line x1="320" y1="8" x2="320" y2="34" stroke="#334155" stroke-width="2.2" marker-end="url(#af2)"/>' +
+          '<polygon points="320,36 435,76 320,116 205,76" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5"/>' +
+          '<text x="320" y="81" text-anchor="middle" fill="#115e59" font-size="14" font-weight="bold">Условие?</text>' +
+          '<line x1="320" y1="116" x2="320" y2="144" stroke="#15803d" stroke-width="2.2" marker-end="url(#af2)"/>' +
+          '<text x="342" y="135" fill="#15803d" font-size="13" font-weight="bold">Да</text>' +
+          '<rect x="225" y="146" width="190" height="44" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>' +
+          '<text x="320" y="173" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">Тело цикла</text>' +
+          '<polyline points="320,190 320,210 155,210 155,24 318,24" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#af2)"/>' +
+          '<polyline points="435,76 510,76 510,226 320,226 320,244" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#af2)"/>' +
+          '<text x="470" y="68" fill="#dc2626" font-size="13" font-weight="bold">Нет (выход)</text>' +
+        '</svg>',
+        code: '<div class="sim-grid">' +
+          '<div><h3 style="margin-top:0;">Алгоритмический язык:</h3><pre class="code-block"><span class="kw">нц</span> <span class="kw">пока</span> &lt;условие&gt;\n    тело_цикла\n<span class="kw">кц</span></pre></div>' +
+          '<div><h3 style="margin-top:0;">Язык Python:</h3><pre class="code-block"><span class="kw">while</span> условие:\n    тело_цикла\n    <span class="cm"># изменение переменной!</span></pre></div>' +
+        '</div>'
+      },
+      post: {
+        svg: '<svg viewBox="0 0 640 250" width="640" height="250" role="img" aria-label="Блок-схема цикла с постусловием">' +
+          '<defs><marker id="af3" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#334155"/></marker></defs>' +
+          '<line x1="320" y1="8" x2="320" y2="38" stroke="#334155" stroke-width="2.2" marker-end="url(#af3)"/>' +
+          '<rect x="225" y="40" width="190" height="44" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>' +
+          '<text x="320" y="67" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">Тело цикла (сначала!)</text>' +
+          '<line x1="320" y1="84" x2="320" y2="114" stroke="#334155" stroke-width="2.2" marker-end="url(#af3)"/>' +
+          '<polygon points="320,116 445,156 320,196 195,156" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
+          '<text x="320" y="161" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">Условие выхода?</text>' +
+          '<polyline points="195,156 140,156 140,24 318,24" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#af3)"/>' +
+          '<text x="165" y="148" fill="#b45309" font-size="12" font-weight="bold">Нет (повтор)</text>' +
+          '<line x1="320" y1="196" x2="320" y2="242" stroke="#15803d" stroke-width="2.2" marker-end="url(#af3)"/>' +
+          '<text x="342" y="222" fill="#15803d" font-size="13" font-weight="bold">Да (выход)</text>' +
+        '</svg>',
+        code: '<div class="sim-grid">' +
+          '<div><h3 style="margin-top:0;">Алгоритмический язык:</h3><pre class="code-block"><span class="kw">нц</span>\n    тело_цикла\n<span class="kw">кц_при</span> &lt;условие_выхода&gt;</pre></div>' +
+          '<div><h3 style="margin-top:0;">Язык Python (эквивалент):</h3><pre class="code-block"><span class="kw">while</span> <span class="kw">True</span>:\n    тело_цикла\n    <span class="kw">if</span> условие_выхода:\n        <span class="kw">break</span></pre></div>' +
+        '</div>'
+      }
+    };
+
+    function setFlowView(key, btnEl) {
+      document.querySelectorAll('#flowButtons .step-chip').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('flowSvgContainer').innerHTML = flowViews[key].svg;
+      document.getElementById('flowCodeBox').innerHTML = flowViews[key].code;
+    }
+
+    // Stage 2: Live Loop Tracer Simulator
+    const simMeta = {
+      sum: { label: "Введите N (целое от 1 до 10):", def: 5, presets: [3, 5, 7, 10] },
+      digits: { label: "Введите натуральное число N (от 1 до 99999):", def: 247, presets: [123, 247, 405, 989] },
+      pow2: { label: "Введите предел N (от 2 до 100):", def: 20, presets: [8, 20, 50, 100] }
+    };
+
+    function onAlgoChange() {
+      var algo = document.getElementById('simAlgo').value;
+      var m = simMeta[algo];
+      document.getElementById('simValLabel').textContent = m.label;
+      document.getElementById('simVal').value = m.def;
+      document.getElementById('simPresets').innerHTML = m.presets.map(function(v) {
+        return '<button class="preset-btn" onclick="setSimVal(' + v + ')">' + v + '</button>';
+      }).join('');
+      runLoopSim();
+    }
+
+    function setSimVal(v) {
+      document.getElementById('simVal').value = v;
+      runLoopSim();
+    }
+
+    function runLoopSim() {
+      var algo = document.getElementById('simAlgo').value;
+      var raw = document.getElementById('simVal').value;
+      var codeEl = document.getElementById('simCodeView');
+      var tblEl = document.getElementById('simTableWrap');
+      var sumEl = document.getElementById('simSummary');
+
+      if (raw === "" || isNaN(Number(raw))) {
+        tblEl.innerHTML = '<p style="color:#b91c1c; font-weight:600;">Введите корректное целое число.</p>';
+        return;
+      }
+
+      var n = parseInt(raw, 10);
+
+      if (algo === "sum") {
+        n = Math.max(1, Math.min(10, n));
+        codeEl.innerHTML =
+          's = <span class="num">0</span>\n' +
+          '<span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="num">1</span>, <span class="num">' + (n + 1) + '</span>):\n' +
+          '    s = s + i\n' +
+          '<span class="kw">print</span>(s)';
+
+        var rows = '<table><thead><tr><th class="center">Шаг</th><th class="center">i</th><th class="center">s до</th><th class="center">s = s + i</th></tr></thead><tbody>';
+        var s = 0;
+        for (var i = 1; i <= n; i++) {
+          var prev = s;
+          s = s + i;
+          rows += '<tr' + (i === n ? ' class="final-row"' : '') + '><td class="center">' + i + '</td><td class="center">' + i + '</td><td class="center">' + prev + '</td><td class="center">' + s + '</td></tr>';
+        }
+        rows += '</tbody></table>';
+        tblEl.innerHTML = rows;
+        sumEl.innerHTML = '<strong>Итог:</strong> цикл выполнился <strong>' + n + ' раз(а)</strong>. Вывод на экран: <code>' + s + '</code>.';
+      } else if (algo === "digits") {
+        n = Math.max(1, Math.min(999999, Math.abs(n)));
+        codeEl.innerHTML =
+          'n = <span class="num">' + n + '</span>\n' +
+          's = <span class="num">0</span>\n' +
+          '<span class="kw">while</span> n &gt; <span class="num">0</span>:\n' +
+          '    d = n % <span class="num">10</span>\n' +
+          '    s = s + d\n' +
+          '    n = n // <span class="num">10</span>\n' +
+          '<span class="kw">print</span>(s)';
+
+        var rows2 = '<table><thead><tr><th class="center">Шаг</th><th class="center">n &gt; 0</th><th class="center">d = n % 10</th><th class="center">s</th><th class="center">новый n</th></tr></thead><tbody>';
+        var cur = n, sumD = 0, step = 0;
+        while (cur > 0) {
+          step++;
+          var d = cur % 10;
+          sumD += d;
+          var nextN = Math.floor(cur / 10);
+          rows2 += '<tr' + (nextN === 0 ? ' class="final-row"' : '') + '><td class="center">' + step + '</td><td class="center">' + cur + ' &gt; 0 (Да)</td><td class="center">' + d + '</td><td class="center">' + sumD + '</td><td class="center">' + nextN + '</td></tr>';
+          cur = nextN;
+        }
+        rows2 += '<tr><td class="center">Стоп</td><td class="center" colspan="4">0 &gt; 0 (Ложь) &rarr; выход из цикла</td></tr></tbody></table>';
+        tblEl.innerHTML = rows2;
+        sumEl.innerHTML = '<strong>Итог:</strong> обработано <strong>' + step + ' цифр(ы)</strong>. Сумма цифр числа ' + n + ' равна <code>' + sumD + '</code>.';
+      } else {
+        n = Math.max(2, Math.min(1000, n));
+        codeEl.innerHTML =
+          'x = <span class="num">1</span>\n' +
+          'k = <span class="num">0</span>\n' +
+          '<span class="kw">while</span> x &lt; <span class="num">' + n + '</span>:\n' +
+          '    x = x * <span class="num">2</span>\n' +
+          '    k = k + <span class="num">1</span>\n' +
+          '<span class="kw">print</span>(x, k)';
+
+        var rows3 = '<table><thead><tr><th class="center">Шаг</th><th class="center">x &lt; ' + n + '</th><th class="center">новый x</th><th class="center">k</th></tr></thead><tbody>';
+        var x = 1, k = 0;
+        while (x < n && k < 15) {
+          var beforeX = x;
+          x = x * 2;
+          k++;
+          rows3 += '<tr' + (x >= n ? ' class="final-row"' : '') + '><td class="center">' + k + '</td><td class="center">' + beforeX + ' &lt; ' + n + ' (Да)</td><td class="center">' + x + '</td><td class="center">' + k + '</td></tr>';
+        }
+        rows3 += '<tr><td class="center">Стоп</td><td class="center" colspan="3">' + x + ' &lt; ' + n + ' (Ложь) &rarr; выход</td></tr></tbody></table>';
+        tblEl.innerHTML = rows3;
+        sumEl.innerHTML = '<strong>Итог:</strong> потребовалось <strong>' + k + ' удвоений</strong>. Вывод: <code>x = ' + x + ', k = ' + k + '</code>.';
+      }
+    }
+
+    // Stage 3 — Practice 1: Choose Loop Type
+    const sortItemsData = [
+      { id: 0, text: "Вывести на экран таблицу умножения числа 7 (от 7×1 до 7×10)", type: "for" },
+      { id: 1, text: "Считывать с клавиатуры числа и складывать их, пока пользователь не введёт 0", type: "while" },
+      { id: 2, text: "Подсчитать количество цифр в произвольном натуральном числе N (делением на 10)", type: "while" },
+      { id: 3, text: "Найти сумму всех чётных чисел от 2 до 100 включительно", type: "for" },
+      { id: 4, text: "Удваивать вклад в банке, пока сумма не превысит 50 000 рублей", type: "while" },
+      { id: 5, text: "Вывести на экран 15 звёздочек «*» подряд", type: "for" }
+    ];
+    const userSortAnswers = {};
+    let practiceSolved = [false, false, false];
+
+    function renderSortTask() {
+      var container = document.getElementById('sortContainer');
+      container.innerHTML = sortItemsData.map(function(item) {
+        return '<div class="sort-item">' +
+          '<div class="sort-item-text">' + item.text + '</div>' +
+          '<div class="sort-btns">' +
+            '<button class="choice-pill" id="sort-' + item.id + '-for" onclick="pickSort(' + item.id + ', \'for\')">Цикл с параметром (for)</button>' +
+            '<button class="choice-pill" id="sort-' + item.id + '-while" onclick="pickSort(' + item.id + ', \'while\')">Цикл с условием (while)</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function pickSort(id, val) {
+      userSortAnswers[id] = val;
+      document.getElementById('sort-' + id + '-for').classList.toggle('picked', val === 'for');
+      document.getElementById('sort-' + id + '-while').classList.toggle('picked', val === 'while');
+    }
+
+    function checkSortTask() {
+      var fb = document.getElementById('sortFeedback');
+      if (Object.keys(userSortAnswers).length < sortItemsData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите тип цикла для всех 6 задач перед проверкой.";
+        return;
+      }
+      var correct = 0;
+      sortItemsData.forEach(function(item) {
+        if (userSortAnswers[item.id] === item.type) correct++;
+      });
+      if (correct === sortItemsData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Отлично! Все 6 задач распределены безошибочно (6 из 6).";
+        practiceSolved[0] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Верно определено " + correct + " из 6. Помните: если число шагов известно заранее (10 строк, от 2 до 100, 15 звёздочек) — цикл for; если остановка зависит от условия — цикл while.";
+      }
+    }
+
+    // Stage 3 — Practice 2: Code Tracing
+    function checkTraceTask() {
+      var v1 = document.getElementById('tr1').value.trim();
+      var v2 = document.getElementById('tr2').value.trim();
+      var v3 = document.getElementById('tr3').value.trim();
+      var fb = document.getElementById('traceFeedback');
+
+      if (!v1 || !v2 || !v3) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Заполните ответы для всех трёх программ.";
+        return;
+      }
+
+      var ok1 = (v1 === "30");
+      var ok2 = (v2 === "24");
+      var ok3 = (v3 === "12");
+
+      if (ok1 && ok2 && ok3) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Безупречно! 1) range(2, 11, 2) = 2+4+6+8+10 = 30; 2) 1×1×2×3×4 = 24 (факториал 4!); 3) сумма цифр 354: 4 + 5 + 3 = 12.";
+        practiceSolved[1] = true;
+      } else {
+        var hints = [];
+        if (!ok1) hints.push("Фрагмент 1: i принимает значения 2, 4, 6, 8, 10 ⇒ сумма равна 30");
+        if (!ok2) hints.push("Фрагмент 2: s = 1 × 1 × 2 × 3 × 4 = 24");
+        if (!ok3) hints.push("Фрагмент 3: алгоритм суммирует цифры числа 354 ⇒ 4 + 5 + 3 = 12");
+        fb.className = "feedback-box err";
+        fb.textContent = "Есть ошибки в трассировке. Разбор: " + hints.join("; ") + ".";
+      }
+    }
+
+    // Stage 3 — Practice 3: While Loop Iteration Analysis
+    function checkWhileTask() {
+      var it = document.getElementById('t3Iters').value.trim();
+      var vs = document.getElementById('t3ValS').value.trim();
+      var vk = document.getElementById('t3ValK').value.trim();
+      var fb = document.getElementById('whileFeedback');
+
+      if (!it || !vs || !vk) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Заполните все три поля анализа цикла.";
+        return;
+      }
+
+      if (it === "5" && vs === "30" && vk === "6") {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Верно! Итерации: (0→6, k=2), (6→12, k=3), (12→18, k=4), (18→24, k=5), (24→30, k=6). При s = 30 условие 30 < 25 ложно. Итого 5 итераций, s = 30, k = 6.";
+        practiceSolved[2] = true;
+      } else {
+        var hints = [];
+        if (it !== "5") hints.push("1) s растёт: 0→6→12→18→24→30 — ровно 5 итераций");
+        if (vs !== "30") hints.push("2) при s=24 условие 24 < 25 ещё истинно, поэтому s станет 24 + 6 = 30");
+        if (vk !== "6") hints.push("3) начальное k = 1 увеличилось 5 раз ⇒ k = 1 + 5 = 6");
+        fb.className = "feedback-box err";
+        fb.textContent = "Есть неточности. Разбор: " + hints.join("; ") + ".";
+      }
+    }
+
+    // Stage 4: Quiz Data (7 questions, 8th grade)
+    const quizData = [
+      {
+        type: "single",
+        q: "1. Каково минимально возможное количество выполнений тела цикла с предусловием (while)?",
+        options: [
+          "0 раз (если условие ложно с самого начала)",
+          "1 раз",
+          "2 раза",
+          "Бесконечно много раз"
+        ],
+        answer: 0,
+        explain: "В цикле с предусловием условие проверяется ДО входа в тело цикла; если оно сразу ложно, тело не выполнится ни разу (0 раз)."
+      },
+      {
+        type: "single",
+        q: "2. Какую последовательность чисел сгенерирует вызов range(3, 10, 2) в языке Python?",
+        options: [
+          "3, 5, 7, 9, 10",
+          "3, 5, 7, 9",
+          "3, 4, 5, 6, 7, 8, 9",
+          "2, 4, 6, 8, 10"
+        ],
+        answer: 1,
+        explain: "Начало — 3, шаг — 2, правая граница 10 не включается: получаем 3, 5, 7, 9."
+      },
+      {
+        type: "single",
+        q: "3. В чём главное отличие цикла с постусловием («ДО») от цикла с предусловием («ПОКА»)?",
+        options: [
+          "Цикл с постусловием не имеет условия",
+          "Тело цикла с постусловием всегда выполняется минимум 1 раз, так как проверка условия происходит после тела цикла",
+          "Цикл с постусловием выполняется быстрее в 2 раза",
+          "Цикл с постусловием может выполнять только сложение чисел"
+        ],
+        answer: 1,
+        explain: "Проверка условия стоит в конце цикла, поэтому первая итерация выполняется обязательно."
+      },
+      {
+        type: "multi",
+        q: "4. Выберите ДВА верных утверждения о явлении зацикливания (бесконечном цикле):",
+        options: [
+          "Зацикливание возникает, если условие продолжения цикла while никогда не становится ложным",
+          "Цикл for i in range(10): всегда приводит к зацикливанию",
+          "Чтобы избежать зацикливания, в теле цикла while должна изменяться переменная, от которой зависит условие",
+          "Зацикливание — полезный приём, ускоряющий вычисление суммы"
+        ],
+        answers: [0, 2],
+        explain: "Если переменная в условии while не изменяется в сторону завершения, условие остаётся истинным бесконечно."
+      },
+      {
+        type: "single",
+        q: "5. Какой вид цикла наиболее удобно применить для ввода последовательности чисел с клавиатуры до тех пор, пока пользователь не введёт число 0?",
+        options: [
+          "Цикл с параметром (for)",
+          "Цикл с условием (while), так как количество вводимых чисел заранее неизвестно",
+          "Линейный алгоритм без цикла",
+          "Обычное ветвление if ... else"
+        ],
+        answer: 1,
+        explain: "Так как число вводимых чисел заранее не известно, используется цикл с условием while."
+      },
+      {
+        type: "number",
+        q: "6. Определите значение переменной s после выполнения фрагмента программы на Python: s = 10; for i in range(1, 5): s = s + i. (Введите только число)",
+        validAnswers: ["20"],
+        explain: "range(1, 5) даёт числа 1, 2, 3, 4 (число 5 не входит!). Итого: s = 10 + 1 + 2 + 3 + 4 = 20."
+      },
+      {
+        type: "single",
+        q: "7. Сколько раз выполнится тело цикла в программе: x = 10; while x < 5: x = x + 1?",
+        options: [
+          "0 раз",
+          "1 раз",
+          "5 раз",
+          "Цикл будет выполняться бесконечно"
+        ],
+        answer: 0,
+        explain: "При x = 10 условие 10 < 5 ложно с самого начала, поэтому тело цикла не выполнится ни разу (0 раз)."
+      }
+    ];
+
+    function renderQuiz() {
+      var container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map(function(item, idx) {
+        var inputsHtml = "";
+        if (item.type === "single") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="radio" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "multi") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="checkbox" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "number") {
+          inputsHtml = '<input type="text" id="q_num_' + idx + '" class="text-input" placeholder="Введите число (например: 20)">';
+        }
+        return '<div class="quiz-question" id="q_block_' + idx + '">' +
+          '<h4>' + item.q + '</h4>' +
+          inputsHtml +
+          '<div class="q-explain" id="q_exp_' + idx + '"></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function gradeQuiz() {
+      var score = 0;
+
+      quizData.forEach(function(item, idx) {
+        var expEl = document.getElementById('q_exp_' + idx);
+        var isCorrect = false;
+
+        if (item.type === "single") {
+          var checked = document.querySelector('input[name="q_' + idx + '"]:checked');
+          if (checked && Number(checked.value) === item.answer) {
+            isCorrect = true;
+          }
+        } else if (item.type === "multi") {
+          var checkedNodes = Array.prototype.slice.call(document.querySelectorAll('input[name="q_' + idx + '"]:checked'));
+          var vals = checkedNodes.map(function(n) { return Number(n.value); }).sort(function(a, b) { return a - b; });
+          var expected = item.answers.slice().sort(function(a, b) { return a - b; });
+          if (vals.length === expected.length && vals.every(function(v, i) { return v === expected[i]; })) {
+            isCorrect = true;
+          }
+        } else if (item.type === "number") {
+          var raw = (document.getElementById('q_num_' + idx).value || "").trim().toLowerCase();
+          if (item.validAnswers.indexOf(raw) !== -1) {
+            isCorrect = true;
+          }
+        }
+
+        if (isCorrect) {
+          score++;
+          expEl.className = "q-explain correct";
+          expEl.innerHTML = "<strong>Верно!</strong> " + item.explain;
+        } else {
+          expEl.className = "q-explain wrong";
+          expEl.innerHTML = "<strong>Ошибка.</strong> " + item.explain;
+        }
+      });
+
+      var total = quizData.length;
+      var pct = Math.round((score / total) * 100);
+      var gradeText = "";
+      var gradeClass = "";
+
+      if (pct >= 85) {
+        gradeText = "Оценка: 5 (Отлично)";
+        gradeClass = "grade-5";
+      } else if (pct >= 70) {
+        gradeText = "Оценка: 4 (Хорошо)";
+        gradeClass = "grade-4";
+      } else if (pct >= 50) {
+        gradeText = "Оценка: 3 (Удовлетворительно)";
+        gradeClass = "grade-3";
+      } else {
+        gradeText = "Оценка: 2 (Нужно повторить материал)";
+        gradeClass = "grade-2";
+      }
+
+      var sName = document.getElementById('studentName').value.trim();
+      var sClass = document.getElementById('studentClass').value.trim() || "8 класс";
+      var practiceCount = practiceSolved.filter(Boolean).length;
+
+      document.getElementById('resClass').textContent = sClass;
+      if (sName) {
+        document.getElementById('resStudentName').textContent = sName;
+        document.getElementById('resStudentRow').style.display = "block";
+      } else {
+        document.getElementById('resStudentRow').style.display = "none";
+      }
+
+      document.getElementById('resPracticeStatus').textContent = practiceCount + " из 3 тренажёров выполнено";
+      document.getElementById('resScoreText').textContent = score + " из " + total + " баллов (" + pct + "%)";
+
+      var badge = document.getElementById('resGradeBadge');
+      badge.textContent = gradeText;
+      badge.className = "grade-badge " + gradeClass;
+
+      var resCard = document.getElementById('resultCard');
+      resCard.classList.add('visible');
+      resCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      document.getElementById('resultCard').classList.remove('visible');
+    }
+
+    // Initialize interactive blocks on load
+    selectMindNode(0, document.querySelector('#mindmapNodes .mm-node'));
+    setFlowView('for', document.querySelector('#flowButtons .step-chip'));
+    onAlgoChange();
+    renderSortTask();
+    renderQuiz();
+  </script>
+</body>
+</html>
